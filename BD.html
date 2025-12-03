@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg,#ffeef5,#e6f7ff,#ffeefa);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .page {
+        display: none;
+        text-align: center;
+        animation: fadeIn 0.7s ease forwards;
+    }
+
+    .active {
+        display: block;
+    }
+
+    h1, h2, p {
+        color: #7a6f86;
+    }
+
+    input {
+        padding: 12px;
+        width: 230px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 15px;
+        background: #ffffffcc;
+        box-shadow: 0 2px 4px #00000010;
+        text-align: center;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        background: #ffb3d9;
+        color: #fff;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 15px;
+        font-weight: bold;
+        box-shadow: 0 3px 8px #00000020;
+        transition: transform 0.15s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    #flowers div {
+        width: 18px;
+        height: 18px;
+        background: #ffd6e7;
+        border-radius: 50%;
+        position: absolute;
+        animation: float 6s infinite ease-in-out;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-25px); }
+        100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+
+    .msg-box {
+        background: #ffffffcc;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px #00000020;
+        max-width: 350px;
+    }
+
+    .sticker {
+        font-size: 70px;
+        animation: floatSticker 3s infinite ease-in-out;
+    }
+
+    @keyframes floatSticker {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Floating dots -->
+<div id="flowers"></div>
+
+<script>
+    for(let i=0;i<30;i++){
+        let f = document.createElement("div");
+        f.style.left = Math.random()*100 + "vw";
+        f.style.top = Math.random()*100 + "vh";
+        f.style.animationDuration = 5 + Math.random()*4 + "s";
+        document.getElementById("flowers").appendChild(f);
+    }
+</script>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page active">
+    <div class="msg-box">
+        <h2>Enter today’s special date 🎀</h2>
+        <input id="loginInput" type="text" placeholder="DD-MM-YYYY">
+        <br>
+        <button onclick="checkLogin()">Continue</button>
+        <p id="loginError" style="color:#ff6f91;"></p>
+    </div>
+</div>
+
+<!-- QUESTION 1 -->
+<div id="q1Page" class="page">
+    <div class="msg-box">
+        <h2>Question 1 🌸</h2>
+        <p>Who calls Kabyashree as Kabbu?</p>
+        <input id="q1Input" type="text" placeholder="Answer">
+        <br>
+        <button onclick="checkQ1()">Next</button>
+        <p id="q1Error" style="color:#ff6f91;"></p>
+    </div>
+</div>
+
+<!-- QUESTION 2 -->
+<div id="q2Page" class="page">
+    <div class="msg-box">
+        <h2>Question 2 🍥</h2>
+        <p>Who wears mask every single day even there’s no dust?</p>
+        <input id="q2Input" type="text" placeholder="Answer">
+        <br>
+        <button onclick="checkQ2()">Next</button>
+        <p id="q2Error" style="color:#ff6f91;"></p>
+    </div>
+</div>
+
+<!-- QUESTION 3 -->
+<div id="q3Page" class="page">
+    <div class="msg-box">
+        <h2>Question 3 🎁</h2>
+        <p>Who asks Kabyashree for party every time?</p>
+        <input id="q3Input" type="text" placeholder="Answer">
+        <br>
+        <button onclick="checkQ3()">Finish</button>
+        <p id="q3Error" style="color:#ff6f91;"></p>
+    </div>
+</div>
+
+<!-- FINAL MESSAGE PAGE -->
+<div id="messagePage" class="page">
+    <div class="msg-box">
+
+        <div class="sticker">🎂✨</div>
+
+        <h1>Happy Birthday ROHAN (RUHAN)!</h1>
+
+        <p>
+To the one who manages to annoy me more than anyone else in the entire department and still somehow ends up being my
+comfort in our very chalant dept. The one who stays calm while I’m out here spiraling like it’s a full-blown season finale.
+The one who walks slower than a tortoise to AEC market (yes I will keep bullying you for that).
+The one who joins forces with Murshida to bully me like it’s their side hustle.
+
+Happy birthday, you absolute menace. I weirdly adore you for existing in my life.
+I genuinely cherish every chaotic, wholesome and clown-level moment of our friendship.
+I can’t imagine doing this college circus without you. You’ve been my calm during every meltdown 
+and honestly, that alone deserves a national award.
+
+I hope your day is brighter than my smile because I am the beauty here, so don’t argue.
+Here’s to your unbothered aura, my daily dose of drama, and whatever internships, placements and random plot twists come next.
+Stay the same annoying, grounding and unintentionally funny(Your dad jokes). Never change.
+
+And I’ll always show up for you. Even when you’re wrong. Even when you dramatically drag me into your mess.
+I will still come rescue you like the loyal idiot.
+
+BYEEEEEEEEEEEEEEEEEEEEEEE. Party tu diba. Eid khabo namatileu party diba. Bhale bhale.
+
+Yours,  
+Kabbu 🤝🎂
+        </p>
+    </div>
+</div>
+
+<script>
+    const loginAnswer = "04-12-2003";
+    const correct = "ruhan";
+
+    function show(id){
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+
+    function checkLogin(){
+        const val = document.getElementById("loginInput").value.trim();
+        if(val === loginAnswer){
+            show("q1Page");
+        } else {
+            document.getElementById("loginError").textContent = "Incorrect date";
+        }
+    }
+
+    function checkQ1(){
+        const val = document.getElementById("q1Input").value.toLowerCase().trim();
+        if(val === correct){
+            show("q2Page");
+        } else {
+            document.getElementById("q1Error").textContent = "Try again";
+        }
+    }
+
+    function checkQ2(){
+        const val = document.getElementById("q2Input").value.toLowerCase().trim();
+        if(val === correct){
+            show("q3Page");
+        } else {
+            document.getElementById("q2Error").textContent = "Nope, one more try";
+        }
+    }
+
+    function checkQ3(){
+        const val = document.getElementById("q3Input").value.toLowerCase().trim();
+        if(val === correct){
+            show("messagePage");
+        } else {
+            document.getElementById("q3Error").textContent = "Try again";
+        }
+    }
+</script>
+
+</body>
+</html>
